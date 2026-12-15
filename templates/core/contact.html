@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact Us | Myrtle Global Impex Pvt Ltd</title>
+    <meta name="description"
+        content="Contact Myrtle Global Impex Pvt Ltd for food product sourcing and export enquiries.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="contact-page">
+    <div class="topbar">
+        <div class="container d-flex justify-content-between"><span>INDIA-BASED SOURCING · GLOBAL EXPORT
+                PARTNER</span><a class="email" href="mailto:info@myrtleglobalimpex.com">Business enquiries</a></div>
+    </div>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="brand" href="{% url 'home' %}"><span class="brand-mark">M</span><span
+                    class="brand-name">MYRTLE<small>GLOBAL IMPEX PVT LTD</small></span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link " href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link " href="{% url 'services' %}">Services</a></li>
+                    <li class="nav-item"><a class="nav-link " href="{% url 'about' %}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'contact' %}">Contact</a></li>
+
+
+
+
+                    <li class="nav-item ms-lg-3"><a class="btn btn-olive" href="{% url 'contact' %}">Enquire Now ↗</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section class="page-hero">
+        <div class="container">
+            <div class="crumb">HOME / CONTACT</div>
+            <h1>Let's start a<br><em>business conversation.</em></h1>
+            <p>Contact Myrtle Global Impex for product sourcing, brand availability and export-related enquiries. Share
+                your requirements and our team can follow up.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="icon">⌖</div><small>OUR OFFICE</small><strong>Myrtle Global Impex Pvt Ltd</strong>
+                        <p class="mt-2 mb-0" style="font-size:12px;line-height:1.8;color:var(--muted)">No.: 141
+                            Thiruporur Road,<br>Chengalpattu,<br>Chennai - 600 128,<br>Tamil Nadu, India</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="icon">☎</div><small>CALL OUR TEAM</small><a href="tel:+916374080284">+91 63740
+                            80284</a>
+                        <p class="mt-2 mb-0" style="font-size:12px;color:var(--muted)">For product and business
+                            enquiries.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="icon">✉</div><small>EMAIL</small><span>Company email to be confirmed</span>
+                        <p class="mt-2 mb-0" style="font-size:12px;color:var(--muted)">Contact us by phone for direct
+                            assistance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5 contact-copy">
+                    <div class="eyebrow">SEND AN ENQUIRY</div>
+                    <h1 style="font-size:clamp(37px,4vw,51px)">What are you<br><em>looking for?</em></h1>
+                    <p style="font-size:13px;line-height:1.9;color:var(--muted)">To help us understand your requirement,
+                        include the product or brand, pack size, estimated quantity and destination country wherever
+                        possible.</p>
+                    <div class="soft-panel mt-4">
+                        <h3>For a faster response</h3>
+                        <p class="mb-0">You can also call us directly at <strong>+91 63740 80284</strong> during
+                            business hours.</p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+                    <form class="contact-form" id="enquiryForm" method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}<div class="row g-3">
+                            <div class="col-md-6"><label for="name">Full name *</label><input id="name" name="name"
+                                    required placeholder="Your name"></div>
+                            <div class="col-md-6"><label for="email">Business email *</label><input id="email"
+                                    name="email" type="email" required placeholder="name@company.com"></div>
+                            <div class="col-md-6"><label for="company">Company name</label><input id="company"
+                                    name="company" placeholder="Your company"></div>
+                            <div class="col-md-6"><label for="country">Country / destination market</label><input
+                                    id="country" name="country" placeholder="Country"></div>
+                            <div class="col-md-6"><label for="category">Product category *</label><select id="category"
+                                    name="category" required>
+                                    <option value="">Choose category</option>
+                                    <option>Chocolates & confectionery</option>
+                                    <option>Biscuits & bakery</option>
+                                    <option>Dry fruits, nuts & seeds</option>
+                                    <option>Snacks & savouries</option>
+                                    <option>Beverages</option>
+                                    <option>Instant foods</option>
+                                    <option>Multiple categories</option>
+                                    <option>Other</option>
+                                </select></div>
+                            <div class="col-md-6"><label for="quantity">Estimated quantity</label><input id="quantity"
+                                    name="quantity" placeholder="e.g. cartons / pallets / quantity"></div>
+                            <div class="col-12"><label for="brands">Brands / product details</label><input id="brands"
+                                    name="brands" placeholder="Product names, brands or pack sizes"></div>
+                            <div class="col-12"><label for="message">Your enquiry *</label><textarea id="message"
+                                    name="message" rows="4" required
+                                    placeholder="Tell us about your sourcing or export requirement..."></textarea></div>
+                            <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <button class="btn btn-olive" type="submit">Submit enquiry ↗</button><small
+                                    id="formMessage" style="color:var(--muted);font-size:10px">Fields marked * are
+                                    required.</small></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section about map-section">
+        <div class="container">
+            <div class="eyebrow">FIND OUR OFFICE</div>
+            <h2 style="font:500 38px 'Playfair Display',serif;margin-bottom:22px">Visit Myrtle Global Impex</h2><iframe
+                class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=141%20Thiruporur%20Road%2C%20Chengalpattu%2C%20Chennai%20600128%2C%20India&output=embed"
+                title="Map showing Myrtle Global Impex office area"></iframe>
+            <p class="map-note" style="font-size:10px;color:var(--muted)">Map search is based on the address provided;
+                please verify the exact pin before publishing.</p>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <a class="brand" href="{% url 'home' %}"><span class="brand-mark">M</span><span
+                        class="brand-name">MYRTLE<small>GLOBAL IMPEX PVT LTD</small></span></a>
+                <div class="footer-links"><a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About Us</a><a
+                        href="{% url 'services' %}">Services</a><a href="{% url 'contact' %}">Contact</a></div>
+            </div>
+            <div class="footer-bottom"><span>© <span id="year"></span> Myrtle Global Impex Pvt Ltd. All rights
+                    reserved.</span><span>Connecting quality with opportunity.</span></div>
+        </div>
+    </footer><button id="backtop" class="backtop" aria-label="Back to top">↑</button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>
